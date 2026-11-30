@@ -108,6 +108,12 @@ def main(path):
         w(f"| {k} | {full:g} | {mean:.1f} | {mean / full * 100:.0f}% | {med:g} | {mx:g} | {mn:g}（{mn / full * 100:.0f}%） | {mean - med:+.1f} |")
     w("")
 
+    over = [x for x in items if x["rate"] > 1]
+    if over:
+        w(f"> **注意**：正答率が100%を超える設問が{len(over)}問ある（No.{', '.join(str(x['no']) for x in over)}）。"
+          "正答率の分母が実際の受験者数より少ない可能性がある。設問別の正答率は高めに出ているものとして読み、"
+          "到達度は得点の概要（平均・中央値）を主な根拠にする。\n")
+
     # 満点と設問数の整合
     w("## 満点と設問数の照合\n")
     for v, name in (("[知]", "知識・技能"), ("[思]", "思考・判断・表現")):
